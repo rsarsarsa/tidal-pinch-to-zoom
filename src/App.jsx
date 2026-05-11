@@ -443,6 +443,8 @@ const AlbumCard = memo(function AlbumCard({ album, size, artUrl, onSelect }) {
           overflow: 'hidden', position: 'relative',
           background: `linear-gradient(148deg, ${album.colors[0]} 0%, ${album.colors[1]} 52%, ${album.colors[2]} 100%)`,
           boxShadow: 'none',
+          // Force correct border-radius clipping in Safari on composited layers
+          WebkitMaskImage: '-webkit-radial-gradient(white, black)',
         }}
       >
         <span aria-hidden style={{
@@ -498,6 +500,7 @@ const ListRow = memo(function ListRow({ album, artUrl, index, onSelect }) {
           width: 44, height: 44, flexShrink: 0, borderRadius: 3,
           overflow: 'hidden', position: 'relative',
           background: `linear-gradient(148deg, ${album.colors[0]}, ${album.colors[1]} 52%, ${album.colors[2]})`,
+          WebkitMaskImage: '-webkit-radial-gradient(white, black)',
         }}
       >
         {artUrl && <img src={artUrl} alt={album.album} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />}
@@ -597,7 +600,7 @@ function Player({ album, artUrl, dark, isPlaying, onToggle }) {
 
       {/* LEFT: art + info */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, width: 260, flexShrink: 0 }}>
-        <div style={{ width: 42, height: 42, borderRadius: 3, flexShrink: 0, overflow: 'hidden', position: 'relative', background: `linear-gradient(148deg, ${album.colors[0]}, ${album.colors[1]} 52%, ${album.colors[2]})` }}>
+        <div style={{ width: 42, height: 42, borderRadius: 3, flexShrink: 0, overflow: 'hidden', position: 'relative', background: `linear-gradient(148deg, ${album.colors[0]}, ${album.colors[1]} 52%, ${album.colors[2]})`, WebkitMaskImage: '-webkit-radial-gradient(white, black)' }}>
           {artUrl && <img src={artUrl} alt={album.album} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />}
         </div>
         <div style={{ minWidth: 0 }}>
